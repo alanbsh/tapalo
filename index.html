@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tapalo : ton téléphone lance tout sur ton PC</title>
+<meta name="description" content="Touche une icône sur ton téléphone, ton jeu ou ton appli s'ouvre sur ton PC. Sans boîtier à acheter, sans compte, sans abonnement.">
+<meta property="og:title" content="Tapalo : ton téléphone lance tout sur ton PC">
+<meta property="og:description" content="Un clavier de raccourcis pour PC, sur le téléphone que tu as déjà.">
+<meta name="theme-color" content="#e8eaec">
+<link rel="canonical" href="https://alanbsh.github.io/tapalo/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://alanbsh.github.io/tapalo/">
+<meta property="og:image" content="https://alanbsh.github.io/tapalo/apercu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "Tapalo", "url": "https://alanbsh.github.io/tapalo/", "inLanguage": "fr"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Est-ce que mes données partent sur Internet ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Le téléphone et le PC se parlent directement par ta box, et il n'y a pas de compte. La liaison n'est pas chiffrée : utilise Tapalo chez toi, pas sur un Wi-Fi public."}}, {"@type": "Question", "name": "Quelqu'un d'autre peut-il contrôler mon PC ?", "acceptedAnswer": {"@type": "Answer", "text": "Il faut être sur ton réseau et avoir la clé contenue dans ton QR code. Ne le partage donc jamais, même en stream. En cas de doute, « Déconnecter tous les téléphones » change la clé."}}, {"@type": "Question", "name": "Mon antivirus réagit, que faire ?", "acceptedAnswer": {"@type": "Answer", "text": "Tapalo est nouveau et pas encore signé, et certains antivirus bloquent les programmes peu connus. Ne coupe jamais ta protection. Si tu as un doute, n'installe pas et demande d'abord."}}, {"@type": "Question", "name": "Est-ce que ça marche sur iPhone ?", "acceptedAnswer": {"@type": "Answer", "text": "Le deck s'ouvre dans un navigateur récent, donc en principe oui, mais ce n'est pas encore testé sur iPhone. Le direct demande l'appli Android."}}, {"@type": "Question", "name": "Quels jeux et applis sont reconnus ?", "acceptedAnswer": {"@type": "Answer", "text": "Ceux du menu Démarrer de Windows et les jeux Epic Games. Pour le reste, tu peux ajouter un fichier depuis le PC, ou un site en tapant son adresse."}}, {"@type": "Question", "name": "Le téléphone doit-il rester allumé ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, pour garder tes touches sous la main. L'appli Android empêche l'écran de s'éteindre ; pense à le brancher pendant une longue session."}}]}]</script>
+<link rel="icon" href="icon.png">
+<style>
+:root { --bg: #e8eaec; --desk: #d9dcdf; --card: #f6f7f8; --ink: #17191c; --dim: #535960; --line: #c6cace; --sun: #ffd23f; --out: cubic-bezier(.2, .8, .2, 1); }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; overflow-x: clip; }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; font-weight: 650; letter-spacing: -.028em; line-height: 1.08; text-wrap: balance; }
+h1 { font-size: clamp(40px, 5.2vw, 68px); }
+h2 { font-size: clamp(30px, 3.5vw, 44px); }
+h3 { font-size: 21px; line-height: 1.3; font-weight: 650; }
+a { color: inherit; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+section { padding-top: clamp(80px, 10vw, 132px); }
+.dim { color: var(--dim); }
+.text { max-width: 60ch; text-wrap: pretty; }
+h2 + .text { margin-top: 16px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border-radius: 14px; font-weight: 650; text-decoration: none; transition: transform .25s var(--out), background-color .2s; }
+.btn.main { background: var(--sun); } .btn.line { border: 1.5px solid var(--ink); }
+.btn:active { transform: scale(.96); }
+@media (hover: hover) { .btn.main:hover { background: #ffc61a; } .btn.line:hover { background: var(--ink); color: #fff; } }
+
+nav { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid transparent; transition: border-color .2s; }
+nav.stuck { border-color: var(--line); }
+nav .wrap { display: flex; align-items: center; gap: 6px; height: 68px; }
+nav .logo { display: flex; align-items: center; gap: 10px; margin-right: auto; font-weight: 700; font-size: 20px; letter-spacing: -.02em; text-decoration: none; }
+nav img { width: 34px; height: 34px; }
+nav a:not(.logo) { display: inline-flex; align-items: center; min-height: 44px; padding: 0 13px; font-size: 16px; text-decoration: none; }
+nav a:not(.logo):hover { text-decoration: underline; text-underline-offset: 5px; }
+
+/* --- Le bureau : un PC et la vraie appli --- */
+#hero { padding-top: clamp(24px, 3.4vw, 44px); }
+.intro { display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px 64px; align-items: end; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+#desk { position: relative; margin-top: clamp(24px, 2.6vw, 34px); }
+#desk::before { content: ""; position: absolute; left: 50%; bottom: 0; width: 100vw; height: 118px; translate: -50%; background: var(--desk); border-top: 1px solid #cdd1d5; }
+.scene { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(20px, 4vw, 56px); align-items: end; padding-bottom: 34px; }
+#pc { container-type: inline-size; position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 9px solid #17181a; border-radius: 13px; background: #20323a; color: #fff; box-shadow: 0 1px 0 #44474b inset, 0 26px 44px -26px rgb(20 25 30 / .55); }
+#pc canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.foot { height: 58px; position: relative; }
+.foot::before { content: ""; position: absolute; left: 50%; top: 0; width: 15%; height: 48px; translate: -50%; background: linear-gradient(90deg, #9da2a7, #c9cdd1 30%, #b4b9bd 70%, #8f9499); }
+.foot::after { content: ""; position: absolute; left: 50%; bottom: 3px; width: 31%; height: 9px; translate: -50%; border-radius: 5px 5px 2px 2px; background: linear-gradient(#cfd3d6, #979ca1); box-shadow: 0 9px 14px -3px rgb(20 25 30 / .4); }
+.phone { --k: .74; position: relative; flex: none; width: calc(375px * var(--k) + 18px); height: calc(700px * var(--k) + 18px); padding: 9px; border-radius: 44px; background: #141517; box-shadow: 0 0 0 1.5px #55585c, 0 30px 46px -22px rgb(20 25 30 / .6); }
+.phone::before, .phone::after { content: ""; position: absolute; right: -4px; width: 3px; border-radius: 0 2px 2px 0; background: #3b3e42; }
+.phone::before { top: 22%; height: 50px; } .phone::after { top: 32%; height: 32px; }
+.view { width: 100%; height: 100%; overflow: hidden; border-radius: 35px; background: #1b1150; }
+.phone iframe { display: block; width: 375px; height: 700px; border: 0; transform: scale(var(--k)); transform-origin: 0 0; }
+.tip { margin-top: 18px; font-size: 16px; color: var(--dim); }
+
+/* Le bureau Windows : tailles relatives à l'écran dessiné */
+#pc { --u: 1cqw; }
+#wins { position: absolute; inset: 0 0 5.6cqw; font-size: 1.42cqw; line-height: 1.42; }
+.bar { position: absolute; inset: auto 0 0; height: 5.6cqw; display: flex; align-items: center; justify-content: center; gap: 1cqw; background: rgb(28 32 36 / .93); font-size: 1.3cqw; }
+.bar img { width: 3.1cqw; height: 3.1cqw; padding: .25cqw; border-radius: .6cqw; object-fit: contain; }
+.bar img.on { background: rgb(255 255 255 / .16); box-shadow: 0 .75cqw 0 -.52cqw #9fc6dd; }
+.bar time { position: absolute; right: 1.6cqw; }
+.win { position: absolute; display: flex; flex-direction: column; overflow: hidden; border-radius: .9cqw; background: #202225; box-shadow: 0 0 0 1px rgb(255 255 255 / .1), 0 2.4cqw 5cqw -1cqw rgb(0 0 0 / .65); transform-origin: 50% 100%; }
+.win.new { animation: win .34s var(--out); }
+@keyframes win { from { opacity: 0; transform: translateY(4cqw) scale(.93); } }
+.win.behind { filter: brightness(.72); z-index: auto !important; }
+.head { flex: none; display: flex; align-items: center; gap: .8cqw; height: 3.1cqw; padding: 0 1.2cqw; font-size: 1.25cqw; background: rgb(0 0 0 / .22); }
+.head img { width: 1.7cqw; height: 1.7cqw; object-fit: contain; }
+.head::after { content: "–   □   ✕"; white-space: pre; margin-left: auto; opacity: .7; }
+.in { flex: 1; min-height: 0; display: flex; position: relative; }
+.side { flex: none; width: 23%; padding: 1.1cqw; background: rgb(0 0 0 / .2); color: #a7acb3; display: grid; align-content: start; gap: .55cqw; }
+.side b { color: #f1f2f4; } .side .sel { margin: 0 -.5cqw; padding: .25cqw .5cqw; border-radius: .4cqw; background: rgb(255 255 255 / .1); color: #fff; }
+.talk { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 1.15cqw; padding: 1.4cqw; }
+.msg { display: grid; grid-template-columns: 3.1cqw 1fr; column-gap: 1.1cqw; } .msg::before { content: attr(data-i); grid-row: span 2; width: 3.1cqw; height: 3.1cqw; display: grid; place-items: center; border-radius: 50%; background: var(--c); color: #fff; font-weight: 650; }
+.msg b small { margin-left: .7cqw; font-weight: 400; color: #92979e; font-size: 1.1cqw; } .msg p { color: #dcdee1; }
+.win.new .msg:nth-child(5) { animation: msg .3s .7s var(--out) backwards; } .win.new .msg:nth-child(6) { animation: msg .3s 1.7s var(--out) backwards; }
+@keyframes msg { from { opacity: 0; transform: translateY(1.2cqw); } }
+.write { padding: .8cqw 1.1cqw; border-radius: .6cqw; background: rgb(255 255 255 / .08); color: #8d9299; }
+.song { flex: 1; min-width: 0; padding: 1.8cqw; display: flex; flex-direction: column; }
+.album { display: flex; gap: 1.8cqw; align-items: end; } .album canvas { position: static !important; width: 13cqw !important; height: 13cqw !important; border-radius: .5cqw; box-shadow: 0 1cqw 2cqw -.6cqw #000; } .album strong { display: block; font-size: 3cqw; line-height: 1.15; letter-spacing: -.02em; }
+.tracks { margin-top: 1.5cqw; display: grid; color: #b2b6bb; } .tracks div { display: grid; grid-template-columns: 2.4cqw 1fr auto; padding: .5cqw .8cqw; border-radius: .4cqw; } .tracks .sel { background: rgb(255 255 255 / .09); color: #4bd37b; }
+.play { position: absolute; inset: auto 0 0; padding: 1.1cqw 1.8cqw; display: grid; grid-template-columns: auto 1fr auto; gap: 1.2cqw; align-items: center; background: #111214; color: #a9adb3; font-size: 1.15cqw; } .play i { height: .42cqw; border-radius: 1cqw; background: #44474c; overflow: hidden; } .play i::after { content: ""; display: block; height: 100%; width: 100%; background: #fff; transform-origin: 0 0; transform: scaleX(var(--p, 0)); }
+.web { flex: 1; background: #f7f8f8; color: #23272b; overflow: hidden; } .url { margin: .8cqw 1.4cqw; padding: .5cqw 1.4cqw; border-radius: 2cqw; background: #e7eaec; color: #565c62; }
+.art { padding: 1cqw 9cqw; } .art strong { display: block; font-size: 2.9cqw; line-height: 1.15; letter-spacing: -.02em; } .art canvas { position: static !important; width: 100% !important; height: 15cqw !important; margin: 1.1cqw 0; border-radius: .5cqw; }
+.obs { flex: 1; display: grid; grid-template-rows: 1fr 10cqw; background: #1d1f26; } .obs > canvas { position: static !important; width: 74% !important; height: 100% !important; margin: auto; object-fit: cover; }
+.panel { display: grid; grid-template-columns: 1fr 1fr 1.7fr 1fr; gap: .5cqw; padding: .5cqw; font-size: 1.15cqw; } .panel > div { padding: .7cqw .9cqw; background: #272a33; } .panel b { display: block; margin-bottom: .35cqw; color: #a8adba; font-weight: 500; } .panel .sel { background: #3b5a99; margin: 0 -.4cqw; padding: 0 .4cqw; }
+.meter { height: .75cqw; margin: .15cqw 0 .55cqw; background: linear-gradient(90deg, #3c9b4a 62%, #c7a53a 62% 84%, #bb4335 84%); position: relative; } .meter::after { content: ""; position: absolute; inset: 0; background: #15171c; transform-origin: 100% 0; transform: scaleX(var(--p, .5)); transition: transform .1s linear; }
+.pics { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: .8cqw; padding: 1.2cqw; } .pics canvas { position: static !important; width: 100% !important; height: 100% !important; min-height: 0; object-fit: cover; border-radius: .4cqw; }
+.blank { flex: 1; display: grid; place-content: center; justify-items: center; gap: 1.2cqw; } .blank img { width: 9cqw; height: 9cqw; object-fit: contain; }
+#vol { position: absolute; left: 50%; bottom: 7.4cqw; translate: -50%; display: flex; align-items: center; gap: 1.1cqw; padding: 1cqw 1.6cqw; border-radius: .9cqw; background: rgb(32 35 39 / .96); font-size: 1.4cqw; opacity: 0; transform: translateY(1cqw); transition: opacity .2s, transform .2s var(--out); }
+#vol.show { opacity: 1; transform: none; } #vol i { width: 15cqw; height: .5cqw; border-radius: 1cqw; background: #5b6066; overflow: hidden; } #vol i::after { content: ""; display: block; height: 100%; background: #9fd0ea; transform-origin: 0 0; transform: scaleX(var(--p)); transition: transform .15s; }
+
+/* --- Direct --- */
+.tabs { display: flex; gap: 6px; margin: 34px 0 20px; padding: 5px; width: fit-content; border-radius: 15px; background: var(--desk); }
+.tabs button { min-height: 46px; padding: 0 22px; border-radius: 11px; font-weight: 600; } .tabs [aria-selected=true] { background: #fff; box-shadow: 0 1px 3px rgb(20 25 30 / .2); }
+#wide { position: relative; padding: 11px; border-radius: clamp(26px, 4.6vw, 54px); background: #141517; box-shadow: 0 0 0 1.5px #55585c, 0 40px 60px -34px rgb(20 25 30 / .7); }
+#screen { container-type: inline-size; position: relative; aspect-ratio: 19.5 / 9; overflow: hidden; border-radius: clamp(17px, 3.8vw, 44px); background: #1b1d21; color: #fff; user-select: none; -webkit-user-select: none; }
+#screen > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#pad { position: absolute; inset: 0; font-size: 1.45cqw; font-weight: 600; }
+#pad .stick, #pad button { position: absolute; border-radius: 50%; aspect-ratio: 1; display: grid; place-items: center; padding: 0; touch-action: none; background: rgb(20 22 26 / .3); border: .16cqw solid rgb(255 255 255 / .62); text-shadow: 0 1px 3px rgb(0 0 0 / .5); transition: background-color .1s, transform .1s; }
+#pad button.on { background: rgb(255 255 255 / .55); color: #17191c; text-shadow: none; transform: scale(.94); }
+#pad .stick { left: 5.5%; bottom: 9%; width: 17cqw; cursor: grab; } #pad .stick i { width: 44%; aspect-ratio: 1; border-radius: 50%; background: rgb(255 255 255 / .55); border: .16cqw solid #fff; }
+.zone { position: absolute; left: 0; bottom: 0; width: 34%; height: 72%; touch-action: none; }
+#speed { position: absolute; left: 50%; bottom: 5%; translate: -50%; text-align: center; font-size: 1.5cqw; line-height: 1.1; text-shadow: 0 1px 6px rgb(0 0 0 / .5); } #speed b { display: block; font-size: 4.4cqw; font-weight: 650; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+#tools { position: absolute; left: 50%; top: 4.5%; translate: -50%; display: flex; gap: .9cqw; font-size: 1.5cqw; font-weight: 600; } #tools span { padding: .8cqw 2cqw; border-radius: 1.4cqw; background: rgb(28 30 34 / .85); border: 1px solid rgb(255 255 255 / .2); }
+.caption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 26px; margin-top: 22px; min-height: 48px; }
+#steps { display: flex; flex-wrap: wrap; gap: 4px 22px; } #steps button { min-height: 44px; padding: 0; color: var(--dim); font-size: 17px; border-bottom: 3px solid transparent; } #steps [aria-current=true] { color: var(--ink); font-weight: 650; border-color: var(--sun); }
+#pause { min-height: 44px; padding: 0 16px; border: 1.5px solid var(--line); border-radius: 11px; font-size: 16px; }
+.small { margin-top: 26px; max-width: 80ch; font-size: 16px; color: var(--dim); }
+
+/* --- Reste de la page --- */
+.two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 6vw, 88px); align-items: start; }
+.why .text + .text { margin-top: 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 17px; line-height: 1.4; } th, td { padding: 16px 14px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+thead th { border-top: 0; font-size: 18px; } tbody th { padding-left: 0; font-weight: 400; color: var(--dim); } .us { font-weight: 650; background: var(--card); } thead .us { border-radius: 14px 14px 0 0; } tbody tr:last-child .us { border-radius: 0 0 14px 14px; }
+.looks { display: flex; justify-content: center; gap: clamp(14px, 3vw, 40px); margin-top: 44px; } .looks figure { margin: 0; } .looks .phone { --k: .72; } .looks figcaption { margin-top: 14px; text-align: center; color: var(--dim); }
+.looks figure:nth-child(2) { margin-top: 38px; }
+ol { list-style: none; margin: 40px 0 0; padding: 0; counter-reset: n; } ol li { counter-increment: n; display: grid; grid-template-columns: 64px minmax(0, 5fr) minmax(0, 7fr); gap: 4px 20px; padding: 24px 0; border-top: 1px solid var(--line); align-items: baseline; } ol li::before { content: counter(n); font-size: 38px; line-height: 1; font-weight: 650; }
+ol h3 { font-size: 23px; }
+.prices { margin-top: 40px; display: grid; grid-template-columns: 1fr 1.25fr; gap: 16px; } .price { display: flex; flex-direction: column; padding: clamp(24px, 3vw, 40px); border-radius: 22px; background: var(--card); } .price.pro { background: var(--ink); color: #fff; }
+.price strong { margin: 10px 0 0; font-size: clamp(42px, 4.6vw, 58px); font-weight: 650; line-height: 1.1; letter-spacing: -.035em; } .price ul { margin: 18px 0 28px; padding-left: 20px; font-size: 17px; } .price li { padding: 3px 0; } .price .btn { margin-top: auto; }
+.soon { cursor: default; pointer-events: none; } .price .soon { background: none; border: 1.5px solid currentColor; }
+details { border-top: 1px solid var(--line); } details:last-child { border-bottom: 1px solid var(--line); } summary { display: flex; justify-content: space-between; gap: 20px; padding: 19px 0; cursor: pointer; font-weight: 600; list-style: none; } summary::-webkit-details-marker { display: none; } summary::after { content: "+"; font-size: 25px; line-height: 1; transition: rotate .2s; } [open] > summary::after { rotate: 45deg; } details p { padding: 0 40px 22px 0; color: var(--dim); font-size: 17px; }
+footer { margin-top: clamp(80px, 10vw, 130px); padding: 34px 0; background: var(--desk); font-size: 15px; color: var(--dim); } footer .wrap { display: grid; gap: 6px; } footer b { color: var(--ink); }
+
+@media (max-width: 1000px) { .phone { --k: .66; } .looks .phone { --k: .56; } }
+@media (max-width: 860px) {
+  nav a:not(.logo, .keep) { display: none; }
+  .intro, .two, .prices { grid-template-columns: minmax(0, 1fr); }
+  ol li { grid-template-columns: 46px 1fr; } ol p { grid-column: 2; }
+}
+@media (max-width: 640px) {
+  body { font-size: 17px; }
+  .cta .btn { flex: 1 1 100%; }
+  /* Le PC passe au-dessus, le téléphone dessous, tous deux visibles ensemble. */
+  .scene { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 0; padding-bottom: 26px; } .scene > div:first-child { width: 100%; }
+  #pc { border-width: 6px; border-radius: 10px; } #wins { font-size: 2.1cqw; } .foot { height: 26px; } .foot::before { height: 18px; } #desk::before { height: 62%; }
+  .phone { --k: .72; } .tabs { width: 100%; } .tabs button { flex: 1; padding: 0 6px; }
+  #wide { padding: 7px; margin-inline: -10px; } #pad { font-size: 2.5cqw; } #tools { font-size: 2.6cqw; } #speed { font-size: 2.3cqw; }
+  /* Boutons assez gros pour un pouce */
+  #screen { aspect-ratio: 16 / 9.4; } #pad .stick { width: 25cqw; } #pad [data-k=gas] { width: 17cqw !important; right: 3.5% !important; } #pad [data-k=brake] { width: 14cqw !important; right: 23% !important; bottom: 6% !important; }
+  #pad [data-k=boost] { width: 14cqw !important; right: 4% !important; bottom: 45% !important; } #pad [data-k=jump] { width: 14cqw !important; right: 20.5% !important; bottom: 36% !important; }
+  .looks { justify-content: flex-start; overflow-x: auto; margin-inline: -20px; padding: 6px 20px 20px; scroll-snap-type: x proximity; } .looks figure { scroll-snap-align: center; } .looks figure:nth-child(2) { margin-top: 0; } .looks .phone { --k: .64; }
+  th, td { padding: 13px 10px; font-size: 15.5px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#hero"><img src="icon.png" alt="">Tapalo</a>
+  <a href="#live">Le direct</a><a href="#why">Pourquoi</a><a href="#install">Installation</a><a href="#faq">Questions</a><a class="keep" href="#prices">Prix</a>
+</div></nav>
+
+<main>
+<section id="hero"><div class="wrap">
+  <div class="intro">
+    <h1>Ton téléphone lance tout sur ton PC</h1>
+    <div>
+      <p class="text">Touche une icône, ton jeu ou ton appli s'ouvre sur l'ordinateur. Tapalo sert de clavier de raccourcis, sur le téléphone que tu as déjà.</p>
+      <div class="cta"><a class="btn main get" href="#install">Télécharger</a><a class="btn line" href="#install">Comment l'installer</a></div>
+    </div>
+  </div>
+  <div id="desk"><div class="scene">
+    <div>
+      <div id="pc" role="img" aria-label="Un PC de démonstration"><canvas id="paper"></canvas><div id="wins"></div><div id="vol">Volume <i></i></div><div class="bar"><time></time></div></div>
+      <div class="foot"></div>
+    </div>
+    <div class="phone"><div class="view"><iframe id="deck" src="demo.html#demo-joie" title="L'appli Tapalo, à essayer"></iframe></div></div>
+  </div></div>
+  <p class="tip">C'est la vraie appli, reliée à un PC de démonstration. Touche une icône, déplace-la en restant appuyé, ou change-la avec « Modifier ».</p>
+</div></section>
+
+<section id="live"><div class="wrap">
+  <h2>Ton PC en grand, dans ta main</h2>
+  <p class="text dim">Touche l'aperçu de ton écran : il s'ouvre en plein écran dans l'appli Android, avec le son. Tu choisis comment t'en servir.</p>
+  <div class="tabs" role="tablist" aria-label="Façon de s'en servir">
+    <button role="tab" data-mode="touch" aria-selected="true">Tactile</button><button role="tab" data-mode="pad" aria-selected="false">Manette</button><button role="tab" data-mode="watch" aria-selected="false">Regarder</button>
+  </div>
+  <div id="wide"><div id="screen">
+    <canvas id="touch" role="img" aria-label="Une galerie de photos du PC, manipulée au doigt : ouvrir, zoomer, déplacer, passer à la suivante"></canvas>
+    <canvas id="game" role="img" aria-label="Un jeu de voiture du PC, joué depuis le téléphone" hidden></canvas>
+    <div id="pad" hidden>
+      <div class="zone"></div><div class="stick"><i></i></div>
+      <button data-k="gas" style="right:4.5%;bottom:9%;width:11.5cqw">Gaz</button><button data-k="brake" style="right:18.5%;bottom:7%;width:9cqw">Frein</button>
+      <button data-k="boost" style="right:5%;bottom:39%;width:9.5cqw">Boost</button><button data-k="jump" style="right:17%;bottom:31%;width:9.5cqw">Saut</button>
+    </div>
+    <div id="speed" hidden><b>0</b>km/h</div>
+    <div id="tools" hidden><span>Quitter</span><span>Regarder</span><span>Son activé</span></div>
+  </div></div>
+  <div class="caption"><div id="steps"></div><p id="say" class="text dim" hidden></p><button id="pause">Pause</button></div>
+  <p class="small">Le direct est récent et encore en test. Il demande une carte graphique capable de compresser la vidéo ; il a été essayé sur NVIDIA. Il est éteint au départ : c'est toi qui l'actives sur ton PC. Sur VALORANT et League of Legends, il permet seulement de regarder, à cause de leur anti-triche.</p>
+</div></section>
+
+<section id="why" class="why"><div class="wrap two">
+  <div>
+    <h2>Je voulais des touches, pas un appareil de plus</h2>
+    <p class="text">J'avais envie d'un clavier de raccourcis pour lancer mes jeux et gérer ma musique, sans acheter un boîtier exprès. Mon téléphone était déjà posé à côté du clavier. J'ai fait Tapalo pour ça.</p>
+    <p class="text">Un boîtier garde un avantage : de vraies touches qu'on sent sous le doigt. Si c'est ce que tu cherches, il t'ira mieux.</p>
+  </div>
+  <table>
+    <thead><tr><td></td><th class="us" scope="col">Tapalo</th><th scope="col">Boîtier à touches</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Matériel</th><td class="us">Ton téléphone</td><td>Un appareil à acheter</td></tr>
+      <tr><th scope="row">Touches</th><td class="us">Jusqu'à 100 avec Pro</td><td>Nombre fixé par le modèle</td></tr>
+      <tr><th scope="row">Prix</th><td class="us">Gratuit, ou 4,99 € une fois</td><td>Celui du boîtier</td></tr>
+      <tr><th scope="row">Liaison</th><td class="us">Par le Wi-Fi</td><td>Un câble USB, en général</td></tr>
+      <tr><th scope="row">Touches qu'on sent</th><td class="us">Non</td><td>Oui</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section id="style"><div class="wrap">
+  <h2>Six thèmes, et chaque touche à ton goût</h2>
+  <p class="text dim">Change le nom, la couleur et l'icône d'une touche, ou mets ta propre photo. Tu peux déjà l'essayer sur le téléphone en haut de la page.</p>
+  <div class="looks">
+    <figure><div class="phone"><div class="view"><iframe loading="lazy" src="demo.html#demo-sobre" title="Thème Sobre" tabindex="-1" inert></iframe></div></div><figcaption>Sobre</figcaption></figure>
+    <figure><div class="phone"><div class="view"><iframe loading="lazy" src="demo.html#demo-clair" title="Thème Clair" tabindex="-1" inert></iframe></div></div><figcaption>Clair</figcaption></figure>
+    <figure><div class="phone"><div class="view"><iframe loading="lazy" src="demo.html#demo-ocean" title="Thème Océan" tabindex="-1" inert></iframe></div></div><figcaption>Océan</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="install"><div class="wrap">
+  <h2>L'installer</h2>
+  <ol>
+    <li><h3>Lance Tapalo sur ton PC</h3><p class="dim">Un seul fichier de moins de 1 Mo, pour Windows 10 et 11. Il trouve tes applis et tes jeux tout seul.</p></li>
+    <li><h3>Scanne le QR code</h3><p class="dim">Ton téléphone doit être sur le Wi-Fi de la même box. Sur Android 8 ou plus, tu peux aussi installer l'appli.</p></li>
+    <li><h3>Touche une icône</h3><p class="dim">L'appli s'ouvre sur le PC. C'est tout.</p></li>
+  </ol>
+</div></section>
+
+<section id="prices"><div class="wrap">
+  <h2>Gratuit, ou 4,99 € une seule fois</h2>
+  <p class="text dim">Pas d'abonnement, pas de compte. La version gratuite n'a pas de limite de temps.</p>
+  <div class="prices">
+    <div class="price"><h3>Gratuit</h3><strong>0 €</strong><ul><li>6 touches pour tes applis, jeux et sites</li><li>Toutes les touches de son et de musique</li><li>Le jeu ou la musique en cours</li><li>Les six thèmes</li></ul><a class="btn main get">Télécharger</a></div>
+    <div class="price pro"><h3>Pro</h3><strong>4,99 €</strong><ul><li>Jusqu'à 100 touches</li><li>Le nom, la couleur et l'icône de ton choix</li><li>Tes photos comme icônes</li><li>Tout ce qui est dans la version gratuite</li></ul><a class="btn main get">Obtenir Pro</a></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap two"><h2>Questions</h2><div>
+    <details><summary>Est-ce que mes données partent sur Internet ?</summary><p>Non. Le téléphone et le PC se parlent directement par ta box, et il n'y a pas de compte. La liaison n'est pas chiffrée : utilise Tapalo chez toi, pas sur un Wi-Fi public.</p></details>
+    <details><summary>Quelqu'un d'autre peut-il contrôler mon PC ?</summary><p>Il faut être sur ton réseau et avoir la clé contenue dans ton QR code. Ne le partage donc jamais, même en stream. En cas de doute, « Déconnecter tous les téléphones » change la clé.</p></details>
+    <details><summary>Mon antivirus réagit, que faire ?</summary><p>Tapalo est nouveau et pas encore signé, et certains antivirus bloquent les programmes peu connus. Ne coupe jamais ta protection. Si tu as un doute, n'installe pas et demande d'abord.</p></details>
+    <details><summary>Est-ce que ça marche sur iPhone ?</summary><p>Le deck s'ouvre dans un navigateur récent, donc en principe oui, mais ce n'est pas encore testé sur iPhone. Le direct demande l'appli Android.</p></details>
+    <details><summary>Quels jeux et applis sont reconnus ?</summary><p>Ceux du menu Démarrer de Windows et les jeux Epic Games. Pour le reste, tu peux ajouter un fichier depuis le PC, ou un site en tapant son adresse.</p></details>
+    <details><summary>Le téléphone doit-il rester allumé ?</summary><p>Oui, pour garder tes touches sous la main. L'appli Android empêche l'écran de s'éteindre ; pense à le brancher pendant une longue session.</p></details>
+</div></div></section>
+</main>
+
+<footer><div class="wrap"><b>Tapalo</b><span>Discord, Spotify, Google Chrome, OBS Studio et les autres noms et logos cités appartiennent à leurs propriétaires. Tapalo n'est pas lié à eux. Le PC, les conversations, la musique et le jeu de cette page sont inventés pour la démonstration.</span></div></footer>
+
+<script src="scenes.js"></script>
+<script>
+// À REMPLIR quand la page de vente existe (https://…). Vide : les boutons affichent « Bientôt disponible ».
+const LIEN = '';
+const $ = id => document.getElementById(id);
+for (const a of document.querySelectorAll('.get')) { if (LIEN) a.href = LIEN; else { a.textContent = 'Bientôt disponible'; a.removeAttribute('href'); a.classList.add('soon'); } }
+document.querySelector('.cta .soon')?.remove(); // en haut, un bouton inactif ne sert à rien
+addEventListener('scroll', () => document.querySelector('nav').classList.toggle('stuck', scrollY > 8), { passive: true });
+
+// --- Le PC de démonstration ---
+const TRACKS = [['Route de nuit', '3:42'], ['Fenêtre ouverte', '2:58'], ['Dernier métro', '4:10'], ['Pluie fine', '3:21']];
+const BAR = ['discord', 'spotify', 'route', 'chrome', 'obs', 'photos'], FILE = { route: 'route.svg', photos: 'photos.svg' };
+const icon = id => `icones/${FILE[id] || id + '.png'}`;
+let track = 0, playing = true, progress = .31, volume = .6, volTimer, pictures = null, drive = null, loud = 0;
+const paint = (canvas, i, w, h) => { canvas.width = w; canvas.height = h; canvas.getContext('2d').drawImage(landscape(i, w, h), 0, 0); };
+paint($('paper'), 0, 1280, 720);
+const msg = (name, c, hour, text) => `<div class="msg" data-i="${name[0]}" style="--c:${c}"><b>${name}<small>${hour}</small></b><p>${text}</p></div>`;
+const WINDOWS = {
+  discord: ['Discord', '6% 24% 9% 7%', '#2b2d31', `<div class="side"><b>Les potes</b><span># général</span><span class="sel"># ce-soir</span><span># clips</span><b>Vocal</b><span>Salon</span></div><div class="talk">${msg('Karim', '#3f7d6a', '20:36', 'Quelqu\'un a la photo du col, hier ?')}${msg('Léo', '#4d6a9a', '20:38', 'Oui, je vous l\'envoie après')}${msg('Inès', '#a65a4a', '20:41', 'Vous êtes chauds pour une partie ?')}${msg('Karim', '#3f7d6a', '20:42', 'Je finis de manger et j\'arrive')}${msg('Léo', '#4d6a9a', '20:43', 'Moi je lance déjà le jeu')}${msg('Inès', '#a65a4a', '20:43', 'On se retrouve en vocal')}<div class="write">Envoyer un message dans #ce-soir</div></div>`],
+  spotify: ['Spotify', '9% 9% 8% 18%', '#17181a', `<div class="side"><b>Bibliothèque</b><span class="sel">Pour rouler</span><span>Titres likés</span><span>Au calme</span><span>Dimanche</span></div><div class="song"><div class="album"><canvas></canvas><div>Album<strong>Route de nuit</strong>Les Voisins</div></div><div class="tracks">${TRACKS.map(([n, d], i) => `<div><span>${i + 1}</span><span>${n}</span><span>${d}</span></div>`).join('')}</div><div class="play"><span></span><i></i><span></span></div></div>`],
+  chrome: ['Google Chrome', '7% 13% 7% 12%', '#dfe3e6', `<div class="web"><div class="url">carnet-de-marche.example/col-du-matin</div><div class="art"><strong>Le col du matin, sans se presser</strong><canvas></canvas><p>Départ à 6 h, thermos dans le sac. Le sentier longe la forêt pendant une heure, puis la vue s'ouvre d'un coup.</p></div></div>`],
+  obs: ['OBS Studio', '6% 11% 7% 11%', '#1d1f26', `<div class="obs"><canvas></canvas><div class="panel"><div><b>Scènes</b><div class="sel">Jeu</div>Pause<br>Caméra</div><div><b>Sources</b>Écran<br>Micro<br>Webcam</div><div><b>Mixage</b>Son du PC<div class="meter"></div>Micro<div class="meter"></div></div><div><b>Commandes</b>Démarrer<br>Enregistrer</div></div></div>`],
+  photos: ['Photos', '9% 15% 9% 15%', '#1f2225', `<div class="pics">${'<canvas></canvas>'.repeat(6)}</div>`],
+};
+for (const id of BAR) { const i = new Image(); i.src = icon(id); i.alt = ''; i.dataset.id = id; document.querySelector('.bar').insertBefore(i, document.querySelector('.bar time')); }
+
+function openWindow(id, name, picture) {
+  const old = $('wins').lastElementChild;
+  if (old?.dataset.id === id) old.remove(); // déjà devant : il revient avec son animation
+  while ($('wins').children.length > 1) $('wins').firstChild.remove();
+  $('wins').querySelector('.win')?.classList.add('behind');
+  if (drive) { drive.run.on = false; drive = null; }
+  const el = document.createElement('div');
+  el.className = 'win new';
+  el.dataset.id = id;
+  if (id === 'route') {
+    el.style.cssText = 'inset:0 0 -5.6cqw;border-radius:0;z-index:2';
+    el.innerHTML = '<div class="in"><canvas></canvas></div>';
+  } else {
+    const [title, inset, tone, inner] = WINDOWS[id] || [name, '10% 20% 10% 20%', '#202328', ''];
+    el.style.cssText = `inset:${inset};background:${tone};${id === 'chrome' ? 'color:#23272b' : ''}`;
+    el.innerHTML = `<div class="head"><img alt=""><span></span></div><div class="in">${inner || '<div class="blank"><img alt=""><span></span></div>'}</div>`;
+    for (const img of el.querySelectorAll('.head img, .blank img')) img.src = picture || icon(id);
+    el.querySelector('.head span').textContent = title;
+    if (!inner) el.querySelector('.blank span').textContent = 'Ouverture de ' + name + '…';
+  }
+  $('wins').append(el);
+  const c = el.querySelectorAll('canvas');
+  if (id === 'route') { const d = new Drive(c[0]); d.z = 210; d.run = loop(c[0], dt => stillness.matches ? d.draw() : d.step(dt)); drive = d; }
+  if (id === 'spotify') { paint(c[0], 3, 300, 300); song(); }
+  if (id === 'chrome') paint(c[0], 2, 900, 260);
+  if (id === 'obs') paint(c[0], 1, 960, 540);
+  if (id === 'photos') { pictures ??= holiday(true); c.forEach((x, i) => { x.width = pictures[i].width; x.height = pictures[i].height; x.getContext('2d').drawImage(pictures[i], 0, 0); }); }
+  for (const i of document.querySelectorAll('.bar img')) i.classList.toggle('on', i.dataset.id === id);
+  document.querySelector('.bar').style.visibility = id === 'route' ? 'hidden' : '';
+}
+function song() {
+  const w = document.querySelector('.win[data-id=spotify]');
+  if (!w) return;
+  w.querySelectorAll('.tracks div').forEach((d, i) => d.classList.toggle('sel', i === track));
+  const [a, b] = w.querySelectorAll('.play span'), [m, s] = TRACKS[track][1].split(':'), at = Math.floor((m * 60 + +s) * progress);
+  a.textContent = (playing ? '' : 'En pause  ') + Math.floor(at / 60) + ':' + String(at % 60).padStart(2, '0');
+  b.textContent = TRACKS[track][1];
+  w.querySelector('.play i').style.setProperty('--p', progress);
+}
+setInterval(() => {
+  if (playing && (progress += .0045) >= 1) { progress = 0; track = (track + 1) % 4; tell(); }
+  song();
+}, 1000);
+setInterval(() => { loud = playing ? .25 + Math.random() * .35 : .97; document.querySelectorAll('.meter').forEach((m, i) => m.style.setProperty('--p', i ? .55 + Math.random() * .35 : loud)); }, 130);
+const tell = () => $('deck').contentWindow.postMessage({ track: playing ? 'Les Voisins - ' + TRACKS[track][0] : '' }, '*');
+function sound(v) {
+  volume = clamp(v, 0, 1);
+  $('vol').querySelector('i').style.setProperty('--p', volume);
+  $('vol').classList.add('show');
+  clearTimeout(volTimer);
+  volTimer = setTimeout(() => $('vol').classList.remove('show'), 1500);
+}
+const MEDIA = { voldown: () => sound(volume - .08), volup: () => sound(volume + .08), mute: () => sound(volume ? 0 : .6),
+  play: () => { playing = !playing; song(); tell(); }, next: () => { track = (track + 1) % 4; progress = 0; song(); tell(); }, prev: () => { track = (track + 3) % 4; progress = 0; song(); tell(); } };
+addEventListener('message', e => {
+  if (e.source !== $('deck').contentWindow || !e.data?.tapalo) return;
+  const d = e.data;
+  if (d.kind === 'media') MEDIA[d.tapalo]?.();
+  else openWindow(d.kind === 'url' ? 'web' : String(d.tapalo), String(d.name), d.icon);
+});
+openWindow('discord');
+addEventListener('load', () => setTimeout(() => { pictures ??= holiday(true); }, 1200)); // prêtes avant le premier appui sur « Photos »
+const clock = () => { document.querySelector('.bar time').textContent = new Date().toLocaleTimeString('fr', { hour: '2-digit', minute: '2-digit' }); };
+clock(); setInterval(clock, 5000);
+
+// --- Le direct ---
+const STEPS = [[0, 'Toucher pour ouvrir'], [2.45, 'Écarter deux doigts pour zoomer'], [4.8, 'Glisser pour se déplacer'], [8.5, 'Balayer pour la suivante']];
+const SAY = { pad: 'Prends le joystick et les boutons : tu peux vraiment conduire. Le jeu tourne sur le PC, le téléphone sert de manette.', watch: 'Tu suis la partie depuis le canapé. Aucune commande n\'est envoyée au PC.' };
+let mode = 'touch', paused = stillness.matches, touch = null, race = null;
+const press = new Map(); // doigt -> bouton ou joystick
+STEPS.forEach(([t, text]) => { const b = document.createElement('button'); b.textContent = text; b.onclick = () => { if (!touch) return; touch.t = t + (paused ? 1.6 : 0); touch.draw(); mark(); }; $('steps').append(b); });
+function mark() { const now = STEPS.findLastIndex(([t]) => touch.t >= t); [...$('steps').children].forEach((b, i) => { const v = String(i === now); if (b.ariaCurrent !== v) b.ariaCurrent = v; }); }
+
+const touchLoop = loop($('touch'), dt => { touch ??= new Touch($('touch')); if (paused) touch.draw(); else touch.step(dt); mark(); });
+const gameLoop = loop($('game'), dt => {
+  if (!race) { race = new Drive($('game')); if (!race.gl) $('say').textContent = "Ton navigateur n'affiche pas la 3D, cette démonstration n'est donc pas visible ici."; }
+  race.watch = mode === 'watch';
+  if (paused && !race.manual) race.draw(); else race.step(dt);
+  $('speed').firstChild.textContent = Math.round(race.v * 4.1);
+  if (mode !== 'pad') return;
+  for (const b of $('pad').querySelectorAll('button')) b.classList.toggle('on', race.input[b.dataset.k]);
+  document.querySelector('.stick i').style.transform = `translate(${race.input.x * 62}%, ${race.manual ? 0 : -8}%)`;
+});
+function show(id) {
+  mode = id;
+  for (const b of document.querySelectorAll('.tabs button')) { b.ariaSelected = String(b.dataset.mode === id); b.tabIndex = b.dataset.mode === id ? 0 : -1; }
+  $('touch').hidden = $('steps').hidden = id !== 'touch';
+  $('game').hidden = $('speed').hidden = $('say').hidden = id === 'touch';
+  $('pad').hidden = id !== 'pad'; $('tools').hidden = id !== 'watch';
+  if (id !== 'touch') $('say').textContent = SAY[id];
+  if (race) { race.mine = -99; press.clear(); }
+}
+for (const b of document.querySelectorAll('.tabs button')) b.onclick = () => show(b.dataset.mode);
+document.querySelector('.tabs').onkeydown = e => {
+  const all = [...document.querySelectorAll('.tabs button')], step = { ArrowRight: 1, ArrowLeft: 2 }[e.key];
+  if (step) { const b = all[(all.findIndex(x => x.dataset.mode === mode) + step) % 3]; b.focus(); b.click(); }
+};
+$('pause').textContent = paused ? 'Lecture' : 'Pause';
+$('pause').onclick = () => { paused = !paused; $('pause').textContent = paused ? 'Lecture' : 'Pause'; };
+
+// Le visiteur prend la manette
+function take() { if (!race.manual) Object.assign(race.input, { x: 0, gas: false, brake: false, boost: false, jump: false }); race.mine = race.clock; }
+function steer(e) { const r = document.querySelector('.stick').getBoundingClientRect(); take(); race.input.x = clamp((e.clientX - r.left - r.width / 2) / (r.width * .42), -1, 1); }
+$('pad').onpointerdown = e => {
+  if (!race) return;
+  const b = e.target.closest('button');
+  if (b) { take(); race.input[b.dataset.k] = true; press.set(e.pointerId, b.dataset.k); }
+  else if (e.target.closest('.stick, .zone')) { press.set(e.pointerId, 'x'); steer(e); }
+  e.target.setPointerCapture(e.pointerId);
+};
+$('pad').onpointermove = e => { if (press.get(e.pointerId) === 'x') steer(e); };
+$('pad').onpointerup = $('pad').onpointercancel = e => { const k = press.get(e.pointerId); press.delete(e.pointerId); if (k && race) { race.mine = race.clock; race.input[k] = k === 'x' ? 0 : false; } };
+setInterval(() => { if (press.size && race) race.mine = race.clock; }, 500); // bouton tenu : on garde la main
+$('pad').oncontextmenu = e => e.preventDefault();
+show('touch');
+</script>
+</body>
+</html>
