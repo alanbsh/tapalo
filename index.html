@@ -16,7 +16,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "Tapalo", "url": "https://alanbsh.github.io/tapalo/", "inLanguage": "fr"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quelle version choisir ?", "acceptedAnswer": {"@type": "Answer", "text": "Commence par la gratuite : elle suffit pour six applis et le son. Pro sert à ranger beaucoup de touches et à les personnaliser. Max ajoute l'écran du PC sur le téléphone et l'inverse, les touches à plusieurs actions, les infos du PC et les boutons de Discord."}}, {"@type": "Question", "name": "Est-ce que mes données partent sur Internet ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Le téléphone et le PC se parlent directement par ta box, et il n'y a pas de compte. La liaison n'est pas chiffrée : utilise Tapalo chez toi, pas sur un Wi-Fi public."}}, {"@type": "Question", "name": "Quelqu'un d'autre peut-il contrôler mon PC ?", "acceptedAnswer": {"@type": "Answer", "text": "Il faut être sur ton réseau et avoir la clé contenue dans ton QR code. Ne le partage donc jamais, même en stream. En cas de doute, « Déconnecter tous les téléphones » change la clé."}}, {"@type": "Question", "name": "Mon antivirus réagit, que faire ?", "acceptedAnswer": {"@type": "Answer", "text": "Tapalo est nouveau et pas encore signé, et certains antivirus bloquent les programmes peu connus. Ne coupe jamais ta protection. Si tu as un doute, n'installe pas et demande d'abord."}}, {"@type": "Question", "name": "Est-ce que ça marche sur iPhone ?", "acceptedAnswer": {"@type": "Answer", "text": "Le deck s'ouvre dans un navigateur récent, donc en principe oui, mais ce n'est pas encore testé sur iPhone. Le direct demande l'appli Android."}}, {"@type": "Question", "name": "Quels jeux et applis sont reconnus ?", "acceptedAnswer": {"@type": "Answer", "text": "Ceux du menu Démarrer de Windows et les jeux Epic Games. Pour le reste, tu peux ajouter un fichier depuis le PC, ou un site en tapant son adresse."}}, {"@type": "Question", "name": "Le téléphone doit-il rester allumé ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, pour garder tes touches sous la main. L'appli Android empêche l'écran de s'éteindre ; pense à le brancher pendant une longue session."}}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "Tapalo", "url": "https://alanbsh.github.io/tapalo/", "inLanguage": "fr"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quelle version choisir ?", "acceptedAnswer": {"@type": "Answer", "text": "Commence par la gratuite : elle suffit pour six applis et le son. Pro sert à ranger beaucoup de touches et à les personnaliser. Max ajoute l'écran du PC sur le téléphone et l'inverse, les touches à plusieurs actions, les infos du PC et les boutons de Discord."}}, {"@type": "Question", "name": "Est-ce que mes données partent sur Internet ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Le téléphone et le PC se parlent directement par ta box, et il n'y a pas de compte. La liaison n'est pas chiffrée : utilise Tapalo chez toi, pas sur un Wi-Fi public."}}, {"@type": "Question", "name": "Quelqu'un d'autre peut-il contrôler mon PC ?", "acceptedAnswer": {"@type": "Answer", "text": "Il faut être sur ton réseau et avoir la clé contenue dans ton QR code. Ne le partage donc jamais, même en stream. En cas de doute, « Déconnecter tous les téléphones » change la clé."}}, {"@type": "Question", "name": "Mon antivirus réagit, que faire ?", "acceptedAnswer": {"@type": "Answer", "text": "Tapalo est nouveau et pas encore signé, et certains antivirus bloquent les programmes peu connus. Ne coupe jamais ta protection. Si tu as un doute, n'installe pas et demande d'abord."}}, {"@type": "Question", "name": "Est-ce que ça marche sur iPhone ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, dans Safari, à partir d'iOS 16 et sans App Store. La version iPhone est toute nouvelle et encore en test. La manette et l'écran du téléphone sur le PC sont réservés à l'appli Android."}}, {"@type": "Question", "name": "Quels jeux et applis sont reconnus ?", "acceptedAnswer": {"@type": "Answer", "text": "Ceux du menu Démarrer de Windows et les jeux Epic Games. Pour le reste, tu peux ajouter un fichier depuis le PC, ou un site en tapant son adresse."}}, {"@type": "Question", "name": "Le téléphone doit-il rester allumé ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, pour garder tes touches sous la main. L'appli Android empêche l'écran de s'éteindre ; pense à le brancher pendant une longue session."}}]}]</script>
 <link rel="icon" href="icon.png">
 <style>
 :root { --bg: #e8eaec; --desk: #d9dcdf; --card: #f6f7f8; --ink: #17191c; --dim: #535960; --line: #c6cace; --sun: #ffd23f; --out: cubic-bezier(.2, .8, .2, 1); }
@@ -162,7 +162,7 @@ footer { margin-top: clamp(80px, 10vw, 130px); padding: 34px 0; background: var(
 nav:not(.stuck) { background: transparent; }
 #tap { position: absolute; z-index: 3; width: 46px; height: 46px; margin: -23px; border-radius: 50%; background: rgb(255 255 255 / .5); border: 2px solid #fff; box-shadow: 0 4px 16px rgb(0 0 0 / .4); opacity: 0; pointer-events: none; transition: left .7s var(--out), top .7s var(--out), opacity .3s, transform .16s; }
 #tap.on { opacity: 1; } #tap.hit { transform: scale(.68); background: rgb(255 210 63 / .85); }
-#main.look { animation: look .9s var(--out); } @keyframes look { 30% { transform: translateY(-14px) rotate(-1.2deg); } 60% { transform: translateY(0) rotate(.7deg); } }
+@media (prefers-reduced-motion: no-preference) { #main.look { animation: look .9s var(--out) !important; animation-timeline: auto !important; } } @keyframes look { 30% { transform: translateY(-14px) rotate(-1.2deg); } 60% { transform: translateY(0) rotate(.7deg); } }
 
 #back .two { align-items: center; }
 #mirror { container-type: inline-size; position: relative; aspect-ratio: 16 / 10.4; overflow: hidden; border-radius: 22px; color: #fff; box-shadow: 0 30px 50px -34px rgb(20 25 30 / .7); }
@@ -200,24 +200,62 @@ ol svg { display: block; width: 100%; border-radius: 15px; background: var(--des
 .compare { margin-top: 26px; } .compare p { padding: 0; } .scroll { overflow-x: auto; padding-bottom: 18px; } .compare td, .compare th:not(:first-child) { text-align: center; white-space: nowrap; } .compare td:last-child, .compare thead th:last-child { background: var(--card); font-weight: 650; } .no { color: #767c83; font-weight: 400; } .yes { font-weight: 650; }
 .send { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; padding: clamp(28px, 4.5vw, 56px); border-radius: 34px; background: var(--ink); color: #fff; } .send .btn { color: var(--ink); } .send .text { color: #c3c7cc; }
 /* Les blocs montent doucement en arrivant à l'écran (sans script : rien ne reste caché si ce n'est pas géré). */
-@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { section:not(#hero) h2, #wide, #mirror, .stage, ol li, .price, .send { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; } @keyframes rise { from { opacity: .15; translate: 0 38px; } } } }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { section:not(#hero) h2, .stage, ol li, .price, .send { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; } @keyframes rise { from { opacity: .15; translate: 0 38px; } } } }
 @media (max-width: 1000px) { .stage .phone { --k: .62; } .prices { grid-template-columns: 1fr 1fr; } .price.max { grid-column: 1 / -1; } }
 @media (max-width: 860px) { .links { display: none; } .menu { display: block; } ol, .stage { grid-template-columns: minmax(0, 1fr); } .stage { justify-items: center; } .stage > div:first-child { width: 100%; } .picks { max-width: none; } #back .two { gap: 30px; } }
 @media (max-width: 640px) { .prices { grid-template-columns: 1fr; } .stage, .send { border-radius: 26px; } .stage { margin-inline: -8px; } .stage .phone { --k: .72; } .send .btn { width: 100%; } .box { inset: 6% 5%; font-size: 2.6cqw; } .compare th, .compare td { padding: 12px 6px; font-size: 15px; } nav a:not(.logo) { padding: 0 8px; } }
 /* --- Autres fonctions --- */
-.more { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(28px, 8vw, 120px); align-items: center; margin-top: 36px; } .more .phone { --k: .76; }
-.feats { display: grid; } .feats button { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 4px 18px; padding: 20px 20px 20px 24px; border-top: 1px solid var(--line); text-align: left; transition: background-color .2s; }
-.feats button:last-child { border-bottom: 1px solid var(--line); } .feats b { font-size: 21px; font-weight: 650; line-height: 1.3; } .feats span { grid-column: 1; color: var(--dim); font-size: 17px; line-height: 1.5; }
-.feats em { grid-column: 2; grid-row: 1; align-self: start; padding: 3px 10px; border-radius: 99px; background: var(--desk); font-size: 14px; font-style: normal; font-weight: 600; white-space: nowrap; }
-.feats button::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--sun); transform: scaleY(0); transition: transform .3s var(--out); } .feats [aria-pressed=true] { background: var(--card); } .feats [aria-pressed=true]::before { transform: none; } .feats [aria-pressed=true] em { background: var(--sun); }
-@media (max-width: 1000px) { .more .phone { --k: .62; } }
-@media (max-width: 860px) { .more { grid-template-columns: minmax(0, 1fr); justify-items: center; } .feats { width: 100%; } }
-@media (max-width: 640px) { .more .phone { --k: .72; } .feats button { padding: 16px 12px 16px 18px; } .feats b { font-size: 19px; } .feats span { grid-column: 1 / -1; font-size: 16px; } }
+.more { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; margin-top: 12px; }
+.hold { position: sticky; top: max(84px, calc(50vh - 245px)); align-self: start; justify-self: center; margin: 40px 0; } .hold .phone { --k: .76; }
+.feats { position: relative; padding-left: 34px; } .feats::before, .feats::after { content: ""; position: absolute; left: 0; top: 22vh; bottom: 22vh; width: 4px; border-radius: 4px; background: var(--line); } .feats::after { background: var(--sun); transform-origin: 0 0; transform: scaleY(0); }
+.feats article { min-height: 72vh; display: grid; align-content: center; justify-items: start; gap: 14px; opacity: .3; transition: opacity .45s; } .feats .on { opacity: 1; }
+.feats h3 { font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; font-size: clamp(27px, 2.9vw, 38px); line-height: 1.12; letter-spacing: -.025em; } .feats p { max-width: 42ch; font-size: 19px; color: var(--dim); }
+.feats em { padding: 3px 12px; border-radius: 99px; background: var(--desk); font-size: 15px; font-style: normal; font-weight: 600; transition: background-color .45s; } .feats .on em { background: var(--sun); }
+
+/* --- Le direct, sur fond sombre --- */
+#live { --ink: #fff; --dim: #aab0b7; --line: #44494f; --desk: #282b30; position: relative; isolation: isolate; margin-top: clamp(80px, 10vw, 132px); padding: clamp(72px, 9vw, 120px) 0; color: #fff; }
+#live::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #17191c; }
+#live .tabs [aria-selected=true] { color: #17191c; } #live #wide { background: #050506; box-shadow: 0 0 0 1.5px #5b5f64, 0 40px 70px -30px #000; }
+
+/* --- Menu --- */
+.read { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--sun); transform-origin: 0 0; transform: scaleX(0); }
+.links a { position: relative; } .links a::after { content: ""; position: absolute; left: 13px; right: 13px; bottom: 7px; height: 2.5px; border-radius: 2px; background: var(--ink); transform: scaleX(0); transition: transform .35s var(--out); } .links a[data-here]::after { transform: none; }
+
+/* --- Aide au choix --- */
+.choose { margin-top: 38px; } #needs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+#needs button { min-height: 46px; padding: 0 17px; border-radius: 12px; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--line); font-size: 16.5px; font-weight: 600; transition: background-color .2s, box-shadow .2s, transform .25s var(--out); } #needs button:active { transform: scale(.96); }
+#needs [aria-pressed=true] { background: var(--sun); box-shadow: inset 0 0 0 1.5px var(--ink); }
+#advice a { display: inline-block; padding: 8px 6px; font-weight: 500; text-underline-offset: 4px; } #advice { margin-top: 18px; font-size: 20px; font-weight: 650; }
+.price { transition: transform .45s var(--out), box-shadow .35s, opacity .35s; } .price.rest { opacity: .5; } .price.best { box-shadow: 0 0 0 4px var(--sun), 0 30px 46px -30px rgb(20 25 30 / .8); }
+
+@media (max-width: 860px) {
+  /* Le téléphone reste en haut, les textes passent dessous. */
+  .more { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 20px; } .feats { padding-left: 22px; } .feats article { min-height: 50vh; } .feats::before, .feats::after { top: 12vh; bottom: 12vh; }
+  .hold { order: -1; top: 69px; z-index: 2; justify-self: stretch; margin: 0 -20px; padding: 14px 0 18px; display: grid; justify-items: center; background: var(--bg); } .hold::after { content: ""; position: absolute; top: 100%; left: 0; right: 0; height: 28px; background: linear-gradient(var(--bg), transparent); pointer-events: none; }
+  .hold .phone { --k: .54; border-radius: 34px; box-shadow: 0 0 0 1.5px #55585c; } .hold .view { border-radius: 25px; }
+}
+@media (max-width: 860px) and (max-height: 760px) { .hold .phone { --k: .44; } }
+@media (max-width: 640px) { #needs button { font-size: 15.5px; padding: 0 13px; } #advice { font-size: 18px; } .feats p { font-size: 17px; } }
+
+/* --- Mouvements liés au défilement : la page reste complète là où ils ne sont pas gérés --- */
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
+  .read { animation: grow linear both; animation-timeline: scroll(root); } @keyframes grow { to { transform: scaleX(1); } }
+  .feats::after { animation: fill linear both; animation-timeline: view(); animation-range: contain 0% contain 100%; } @keyframes fill { to { transform: scaleY(1); } }
+  #live::before { animation: open linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; } @keyframes open { from { clip-path: inset(0 max(20px, 6vw) round 44px); } to { clip-path: inset(0 0 round 0px); } }
+  #wide { animation: lift linear both; animation-timeline: view(); animation-range: entry 0% entry 95%; transform-origin: 50% 100%; } @keyframes lift { from { transform: perspective(1300px) rotateX(26deg) scale(.86); } to { transform: perspective(1300px) rotateX(0deg) scale(1); } }
+  #mirror { animation: turn linear both; animation-timeline: view(); animation-range: entry 0% cover 48%; } @keyframes turn { from { transform: perspective(1400px) rotateY(-20deg) scale(.92); } to { transform: perspective(1400px) rotateY(0deg) scale(1); } }
+  .stage .phone { animation: climb linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; } @keyframes climb { from { transform: translateY(90px) rotate(4deg); } to { transform: none; } }
+  ol li:nth-child(2) { animation-range: entry 15% entry 75%; } ol li:nth-child(3) { animation-range: entry 30% entry 95%; }
+} }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) and (min-width: 861px) {
+  #desk .scene > div:first-child { animation: back linear both; animation-timeline: scroll(root); animation-range: 0 90vh; transform-origin: 50% 100%; } @keyframes back { to { transform: scale(.94); } }
+  #main { animation: ahead linear both; animation-timeline: scroll(root); animation-range: 0 90vh; } @keyframes ahead { to { translate: 0 -46px; } }
+} }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
-<nav><div class="wrap">
+<nav><i class="read"></i><div class="wrap">
   <a class="logo" href="#hero"><img src="icon.png" alt="">Tapalo</a>
   <div class="links"><a href="#live">Le direct</a><a href="#more">Les fonctions</a><a href="#style">Les thèmes</a><a href="#install">Installation</a><a href="#faq">Questions</a></div>
   <a class="keep" href="#prices">Les versions</a>
@@ -245,7 +283,7 @@ ol svg { display: block; width: 100%; border-radius: 15px; background: var(--des
 
 <section id="live"><div class="wrap">
   <h2>Ton PC en grand, dans ta main</h2>
-  <p class="text dim">Touche l'aperçu de ton écran : il s'ouvre en plein écran dans l'appli Android, avec le son. Tu choisis comment t'en servir.</p>
+  <p class="text dim">Touche l'aperçu de ton écran : il s'ouvre en plein écran, avec le son. Tu choisis comment t'en servir.</p>
   <div class="tabs" role="tablist" aria-label="Façon de s'en servir">
     <button role="tab" data-mode="touch" aria-selected="true">Tactile</button><button role="tab" data-mode="pad" aria-selected="false">Manette</button><button role="tab" data-mode="watch" aria-selected="false">Regarder</button>
   </div>
@@ -261,20 +299,20 @@ ol svg { display: block; width: 100%; border-radius: 15px; background: var(--des
     <div id="tools" hidden><span>Quitter</span><span>Regarder</span><span>Son activé</span></div>
   </div></div>
   <div class="caption"><div id="steps"></div><p id="say" class="text dim" hidden></p><button id="pause">Pause</button></div>
-  <p class="small">Le direct fait partie de Tapalo Max. Il est récent et encore en test. Il demande une carte graphique capable de compresser la vidéo ; il a été essayé sur NVIDIA. Il est éteint au départ : c'est toi qui l'actives sur ton PC. Sur VALORANT et League of Legends, il permet seulement de regarder, à cause de leur anti-triche.</p>
+  <p class="small">Le direct fait partie de Tapalo Max. Il est récent et encore en test. Il s'ouvre dans l'appli Android, ou dans Safari sur iPhone, avec une image moins fluide et sans la manette. Il demande une carte graphique capable de compresser la vidéo ; il a été essayé sur NVIDIA. Il est éteint au départ : c'est toi qui l'actives sur ton PC. Sur VALORANT et League of Legends, il permet seulement de regarder, à cause de leur anti-triche.</p>
 </div></section>
 
 <section id="more"><div class="wrap">
   <h2>Un appui peut faire bien plus</h2>
-  <p class="text dim">Choisis une fonction : le téléphone te la montre, et tu peux t'en servir.</p>
+  <p class="text dim">Fais défiler : le téléphone suit, et tu peux t'en servir à chaque étape.</p>
   <div class="more">
-    <div class="feats" role="group" aria-label="Choisir une fonction">
-      <button data-show="fav" aria-pressed="true"><b>Tout lancer d'un coup</b><span>Une touche ouvre ton jeu, Discord et ta musique, dans l'ordre que tu veux. Jusqu'à huit actions.</span><em>Max</em></button>
-      <button data-show="pc" aria-pressed="false"><b>Ton PC en chiffres</b><span>Images par seconde à l'écran, température de la carte graphique, processeur et mémoire, pendant que tu joues.</span><em>Max</em></button>
-      <button data-show="discord" aria-pressed="false"><b>Discord sans quitter le jeu</b><span>Coupe ton micro ou ton casque, active ta caméra, quitte le vocal. La page apparaît quand Discord est ouvert.</span><em>Max</em></button>
-      <button data-show="wall" aria-pressed="false"><b>Ton fond d'écran</b><span>Mets une de tes photos derrière tes touches.</span><em>Pro et Max</em></button>
+    <div class="feats">
+      <article data-show="fav" class="on"><em>Max</em><h3>Tout lancer d'un coup</h3><p>Une touche ouvre ton jeu, Discord et ta musique, dans l'ordre que tu veux. Jusqu'à huit actions.</p></article>
+      <article data-show="pc"><em>Max</em><h3>Ton PC en chiffres</h3><p>Images par seconde à l'écran, température de la carte graphique, processeur et mémoire, pendant que tu joues.</p></article>
+      <article data-show="discord"><em>Max</em><h3>Discord sans quitter le jeu</h3><p>Coupe ton micro ou ton casque, active ta caméra, quitte le vocal. La page apparaît quand Discord est ouvert.</p></article>
+      <article data-show="wall"><em>Pro et Max</em><h3>Ton fond d'écran</h3><p>Mets une de tes photos derrière tes touches.</p></article>
     </div>
-    <div class="phone"><div class="view"><iframe id="extra" loading="lazy" src="demo.html#demo-sobre" title="L'appli Tapalo, avec la fonction choisie"></iframe></div></div>
+    <div class="hold"><div class="phone"><div class="view"><iframe id="extra" loading="lazy" src="demo.html#demo-sobre" title="L'appli Tapalo, avec la fonction en cours de lecture"></iframe></div></div></div>
   </div>
   <p class="small">Ces fonctions sont nouvelles et encore en test. Les chiffres de la carte graphique demandent une carte NVIDIA. Pour Discord, sa fenêtre doit être ouverte sur le PC, en français ou en anglais. Les valeurs montrées ici sont inventées.</p>
 </div></section>
@@ -327,7 +365,7 @@ ol svg { display: block; width: 100%; border-radius: 15px; background: var(--des
     <li><svg viewBox="0 0 240 130" aria-hidden="true"><rect x="38" y="12" width="164" height="94" rx="8" fill="#17191c"/><rect x="45" y="19" width="150" height="80" rx="3" fill="#dfe5e8"/><rect x="82" y="36" width="76" height="46" rx="6" fill="#fff"/><g transform="translate(108 43)"><rect width="11" height="11" rx="3" fill="#3f8cff"/><rect x="13" width="11" height="11" rx="3" fill="#2fbf6b"/><rect y="13" width="11" height="11" rx="3" fill="#ff5d5d"/><rect x="13" y="13" width="11" height="11" rx="3" fill="#17191c"/></g><rect x="100" y="73" width="40" height="3" rx="1.5" fill="#c6cace"/><rect class="load" x="100" y="73" width="40" height="3" rx="1.5" fill="#ffd23f"/><path d="M106 106h28l4 14h-36z" fill="#a9aeb3"/></svg>
       <h3>Lance Tapalo sur ton PC</h3><p class="dim">Un seul fichier de moins de 1 Mo, pour Windows 10 et 11. Il trouve tes applis et tes jeux tout seul.</p></li>
     <li><svg viewBox="0 0 240 130" aria-hidden="true"><g id="qr" fill="#17191c"></g><g><rect x="132" y="8" width="62" height="114" rx="11" fill="#17191c"/><rect x="137" y="13" width="52" height="104" rx="7" fill="#f6f7f8"/><path d="M147 45v-9h9M170 36h9v9M179 70v9h-9M156 79h-9v-9" fill="none" stroke="#17191c" stroke-width="3" stroke-linecap="round"/><rect class="scan" x="146" y="56" width="34" height="3" rx="1.5" fill="#ffb800"/></g></svg>
-      <h3>Scanne le QR code</h3><p class="dim">Ton téléphone doit être sur le Wi-Fi de la même box. Sur Android 8 ou plus, tu peux aussi installer l'appli.</p></li>
+      <h3>Scanne le QR code</h3><p class="dim">Ton téléphone doit être sur le Wi-Fi de la même box. Sur Android 8 ou plus, tu peux aussi installer l'appli. Sur iPhone, ajoute la page à ton écran d'accueil.</p></li>
     <li><svg viewBox="0 0 240 130" aria-hidden="true"><rect x="88" y="8" width="64" height="114" rx="11" fill="#17191c"/><rect x="93" y="13" width="54" height="104" rx="7" fill="#26304a"/><g><rect x="99" y="28" width="19" height="19" rx="5" fill="#7c8cff"/><rect x="122" y="28" width="19" height="19" rx="5" fill="#69dd8f"/><rect x="99" y="51" width="19" height="19" rx="5" fill="#ff9c7a"/><rect class="hit" x="122" y="51" width="19" height="19" rx="5" fill="#ffd23f"/><rect x="99" y="74" width="19" height="19" rx="5" fill="#7fd0f5"/><rect x="122" y="74" width="19" height="19" rx="5" fill="#c4a3ff"/></g><circle class="ring" cx="131.5" cy="60.5" r="13" fill="none" stroke="#ffd23f" stroke-width="2.5"/></svg>
       <h3>Touche une icône</h3><p class="dim">L'appli s'ouvre sur le PC. C'est tout.</p></li>
   </ol>
@@ -336,12 +374,13 @@ ol svg { display: block; width: 100%; border-radius: 15px; background: var(--des
 <section id="prices"><div class="wrap">
   <h2>Trois versions, jamais d'abonnement</h2>
   <p class="text dim">Tu paies une seule fois, sans créer de compte. La version gratuite n'a pas de limite de temps.</p>
+  <div class="choose"><h3>Qu'est-ce qui te ferait envie ?</h3><div id="needs" role="group" aria-label="Fonctions souhaitées"></div><p id="advice" aria-live="polite">Coche ce dont tu as envie.</p></div>
   <div class="prices">
     <div class="price"><h3>Gratuit</h3><p>Pour lancer l'essentiel</p><strong>0 €</strong><ul><li>6 touches pour tes applis, jeux et sites</li><li>Toutes les touches de son et de musique</li><li>Le jeu ou la musique en cours</li><li>Les six thèmes</li></ul><a class="btn main get">Télécharger</a></div>
     <div class="price"><h3>Pro</h3><p>Pour un deck à ton image</p><strong>4,99 €</strong><small>une seule fois</small><ul><li>Tout ce qui est dans Gratuit</li><li>Jusqu'à 100 touches</li><li>Des pages : Jeux, Réseaux, Création…</li><li>Le nom, la couleur et l'icône de ton choix</li><li>Tes photos en icônes et en fond d'écran</li></ul><a class="btn main get">Obtenir Pro</a></div>
     <div class="price max"><h3>Max <span>Tout inclus</span></h3><p>Pour ton PC en entier dans la main</p><strong>9,99 €</strong><small>une seule fois</small><ul><li>Tout ce qui est dans Pro</li><li>L'écran du PC en direct, avec le son</li><li>Les commandes tactiles et la manette</li><li>Plusieurs actions en une touche</li><li>Les infos du PC et les boutons de Discord</li><li>Le clavier du téléphone pour écrire sur le PC</li><li>L'écran du téléphone sur le PC</li></ul><a class="btn main get">Obtenir Max</a></div>
   </div>
-  <p class="small">Les fonctions de Max sont récentes et encore en test. Elles demandent l'appli Android 8 ou plus et, pour le direct du PC, une carte graphique compatible.</p>
+  <p class="small">Les fonctions de Max sont récentes et encore en test. La manette et l'écran du téléphone sur le PC demandent l'appli Android 8 ou plus. Le direct du PC demande une carte graphique compatible.</p>
   <details class="compare"><summary>Comparer en détail</summary><div class="scroll"><table>
     <thead><tr><td></td><th scope="col">Gratuit</th><th scope="col">Pro</th><th scope="col">Max</th></tr></thead>
     <tbody><tr><th scope="row">Touches d’applis, jeux et sites</th><td>6</td><td>100</td><td>100</td></tr><tr><th scope="row">Son et musique</th><td><span class="yes">Oui</span></td><td><span class="yes">Oui</span></td><td><span class="yes">Oui</span></td></tr><tr><th scope="row">Jeu ou musique en cours</th><td><span class="yes">Oui</span></td><td><span class="yes">Oui</span></td><td><span class="yes">Oui</span></td></tr><tr><th scope="row">Six thèmes</th><td><span class="yes">Oui</span></td><td><span class="yes">Oui</span></td><td><span class="yes">Oui</span></td></tr><tr><th scope="row">Pages de touches</th><td><span class="no">Non</span></td><td><span class="yes">Oui</span></td><td><span class="yes">Oui</span></td></tr><tr><th scope="row">Nom, couleur, icône et photos</th><td><span class="no">Non</span></td><td><span class="yes">Oui</span></td><td><span class="yes">Oui</span></td></tr><tr><th scope="row">Fond d'écran</th><td><span class="no">Non</span></td><td><span class="yes">Oui</span></td><td><span class="yes">Oui</span></td></tr><tr><th scope="row">Plusieurs actions en une touche</th><td><span class="no">Non</span></td><td><span class="no">Non</span></td><td><span class="yes">Oui</span></td></tr><tr><th scope="row">Infos du PC en direct</th><td><span class="no">Non</span></td><td><span class="no">Non</span></td><td><span class="yes">Oui</span></td></tr><tr><th scope="row">Boutons d'appel de Discord</th><td><span class="no">Non</span></td><td><span class="no">Non</span></td><td><span class="yes">Oui</span></td></tr><tr><th scope="row">Écrire sur le PC</th><td><span class="no">Non</span></td><td><span class="no">Non</span></td><td><span class="yes">Oui</span></td></tr><tr><th scope="row">Écran du PC en direct</th><td><span class="no">Non</span></td><td><span class="no">Non</span></td><td><span class="yes">Oui</span></td></tr><tr><th scope="row">Tactile et manette</th><td><span class="no">Non</span></td><td><span class="no">Non</span></td><td><span class="yes">Oui</span></td></tr><tr><th scope="row">Téléphone affiché sur le PC</th><td><span class="no">Non</span></td><td><span class="no">Non</span></td><td><span class="yes">Oui</span></td></tr><tr><th scope="row">Prix, une seule fois</th><td>0 €</td><td>4,99 €</td><td>9,99 €</td></tr></tbody>
@@ -353,7 +392,7 @@ ol svg { display: block; width: 100%; border-radius: 15px; background: var(--des
     <details><summary>Est-ce que mes données partent sur Internet ?</summary><p>Non. Le téléphone et le PC se parlent directement par ta box, et il n'y a pas de compte. La liaison n'est pas chiffrée : utilise Tapalo chez toi, pas sur un Wi-Fi public.</p></details>
     <details><summary>Quelqu'un d'autre peut-il contrôler mon PC ?</summary><p>Il faut être sur ton réseau et avoir la clé contenue dans ton QR code. Ne le partage donc jamais, même en stream. En cas de doute, « Déconnecter tous les téléphones » change la clé.</p></details>
     <details><summary>Mon antivirus réagit, que faire ?</summary><p>Tapalo est nouveau et pas encore signé, et certains antivirus bloquent les programmes peu connus. Ne coupe jamais ta protection. Si tu as un doute, n'installe pas et demande d'abord.</p></details>
-    <details><summary>Est-ce que ça marche sur iPhone ?</summary><p>Le deck s'ouvre dans un navigateur récent, donc en principe oui, mais ce n'est pas encore testé sur iPhone. Le direct demande l'appli Android.</p></details>
+    <details><summary>Est-ce que ça marche sur iPhone ?</summary><p>Oui, dans Safari, à partir d'iOS 16 et sans App Store. La version iPhone est toute nouvelle et encore en test. La manette et l'écran du téléphone sur le PC sont réservés à l'appli Android.</p></details>
     <details><summary>Quels jeux et applis sont reconnus ?</summary><p>Ceux du menu Démarrer de Windows et les jeux Epic Games. Pour le reste, tu peux ajouter un fichier depuis le PC, ou un site en tapant son adresse.</p></details>
     <details><summary>Le téléphone doit-il rester allumé ?</summary><p>Oui, pour garder tes touches sous la main. L'appli Android empêche l'écran de s'éteindre ; pense à le brancher pendant une longue session.</p></details>
 </div></div></section>
@@ -536,12 +575,49 @@ for (const [id, name, tones] of [['joie', 'Joyeux', '#ff6fae, #ffa24d, #5b46d8']
   document.querySelector('.picks').append(b);
 }
 
-// --- Autres fonctions ---
-for (const b of document.querySelectorAll('.feats button')) b.onclick = () => {
-  for (const x of b.parentNode.children) x.ariaPressed = String(x === b);
-  $('extra').contentWindow.postMessage({ show: b.dataset.show }, '*');
-  if (innerWidth <= 860) document.querySelector('.more .phone').scrollIntoView({ block: 'center' });
-};
+// --- Autres fonctions : le téléphone montre celle qui passe au milieu de l'écran ---
+{
+  const all = [...document.querySelectorAll('.feats article')], frame = $('extra');
+  let now = 'fav';
+  const tellPhone = () => frame.contentWindow.postMessage({ show: now }, '*');
+  frame.addEventListener('load', tellPhone);
+  const watch = new IntersectionObserver(list => {
+    const hit = list.find(x => x.isIntersecting)?.target;
+    if (!hit || hit.dataset.show === now) return;
+    now = hit.dataset.show;
+    for (const a of all) a.classList.toggle('on', a === hit);
+    tellPhone();
+  }, { rootMargin: innerWidth <= 860 ? '-72% 0px -27%' : '-52% 0px -47%' });
+  for (const a of all) watch.observe(a);
+}
+
+// --- Quelle version ? La plus petite qui fait tout ce qui est coché. ---
+{
+  const NEEDS = [[0, 'Lancer quelques applis'], [0, 'Régler le son'], [1, 'Plus de 6 touches'], [1, 'Mes icônes et mes couleurs'], [1, "Ma photo en fond d'écran"], [2, "Voir l'écran du PC"], [2, "Tout lancer d'un coup"], [2, 'Couper mon micro Discord'], [2, 'Écrire sur le PC']];
+  const SAID = ['La version gratuite te suffit.', 'Prends Pro : 4,99 €, une seule fois.', 'Prends Max : 9,99 €, une seule fois.'];
+  const cards = [...document.querySelectorAll('.price')], box = $('needs');
+  cards.forEach((c, i) => { c.id = 'version' + i; });
+  for (const [level, text] of NEEDS) {
+    const b = document.createElement('button'); b.textContent = text; b.dataset.level = level; b.ariaPressed = 'false';
+    b.onclick = () => {
+      b.ariaPressed = String(b.ariaPressed !== 'true');
+      const on = [...box.children].filter(x => x.ariaPressed === 'true'), best = on.length ? Math.max(...on.map(x => +x.dataset.level)) : -1;
+      cards.forEach((c, i) => { c.classList.toggle('best', i === best); c.classList.toggle('rest', best >= 0 && i !== best); });
+      $('advice').textContent = SAID[best] || 'Coche ce dont tu as envie.';
+      if (best >= 0) { const a = document.createElement('a'); a.href = '#version' + best; a.textContent = 'Voir le détail'; $('advice').append(' ', a); }
+    };
+    box.append(b);
+  }
+}
+
+// --- Menu : la partie en cours de lecture est marquée ---
+{
+  const links = [...document.querySelectorAll('nav a[href^="#"]:not(.logo)')];
+  const seen = new IntersectionObserver(list => {
+    for (const x of list) for (const a of links) if (a.hash === '#' + x.target.id) a.toggleAttribute('data-here', x.isIntersecting);
+  }, { rootMargin: '-40% 0px -59%' });
+  for (const el of document.querySelectorAll('main > section')) seen.observe(el);
+}
 
 // --- Dessins ---
 const [wall, front] = document.querySelectorAll('#mirror canvas');
