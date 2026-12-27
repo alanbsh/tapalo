@@ -421,7 +421,7 @@
     <button id="live" hidden><img alt=""><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div>
 </header>
 <div id="far" hidden><canvas></canvas><div></div><p></p></div>
-<div id="app" hidden><span></span><a id="open"></a><a id="get" href="/Tapalo-1.4.apk" download="Tapalo-1.4.apk"></a><button id="later"></button></div>
+<div id="app" hidden><span></span><a id="open"></a><a id="get" href="/Tapalo-1.5.apk" download="Tapalo-1.5.apk"></a><button id="later"></button></div>
 <main>
   <div id="themes" role="group" hidden></div>
   <p id="hint" hidden></p>
@@ -504,13 +504,20 @@ const ERRORS = {
   discord: t("Bouton introuvable. Ouvre la fenêtre de Discord sur le PC, et rejoins un salon vocal pour la caméra.", 'Button not found. Open the Discord window on the PC, and join a voice channel for the camera.'),
   viewonly: t("Ce jeu refuse les touches envoyées à distance, à cause de son anti-triche.", 'This game rejects remote keys because of its anti-cheat.'),
   typing: t("Écrire sur le PC n'est plus autorisé. Vérifie le menu de Tapalo sur ton PC.", 'Typing on the PC is no longer allowed. Check the Tapalo menu on your PC.'),
+  clear: t("Ce PC n'accepte que les liaisons chiffrées.", 'This PC only accepts encrypted connections.'),
   bad: t('Demande invalide', 'Invalid request'),
 };
 const OFFLINE = t('PC injoignable', 'PC unreachable');
 
 // La clé reste dans l'adresse pour que le raccourci de l'écran d'accueil la garde.
-let key = location.hash.slice(1);
-try { key ? localStorage.setItem('key', key) : key = localStorage.getItem('key') || ''; } catch {}
+// Elle est suivie de l'empreinte du PC, que l'appli Android vérifie.
+let link = location.hash.slice(1);
+try { link ? localStorage.setItem('key', link) : link = localStorage.getItem('key') || ''; } catch {}
+const SAFE_ONLY = false; // le PC le change s'il refuse les liaisons non chiffrées
+const tunnel = /^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\./.test(location.hostname); // Tailscale chiffre déjà tout
+const inApp = navigator.userAgent.includes('TapaloApp'), oldApp = inApp && !/TapaloApp\/([6-9]|\d\d)/.test(navigator.userAgent);
+const safe = tunnel || (inApp && location.protocol === 'https:'), refused = SAFE_ONLY && !safe && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+let key = refused ? '' : link.split('.')[0]; // refusé : la clé ne part même pas
 
 let deck = [], apps = [], editing = false, loaded = false, online = false;
 let max = true; // le PC autorise l'écran à distance
@@ -534,7 +541,7 @@ async function api(path, body) {
   return data;
 }
 
-function setStatus(ok, text = ok ? t('PC connecté', 'PC connected') : OFFLINE) {
+function setStatus(ok, text = ok ? (safe ? t('PC connecté, chiffré', 'PC connected, encrypted') : t('PC connecté', 'PC connected')) : OFFLINE) {
   online = ok;
   if ($('status').textContent !== text) $('status').textContent = text;
   $('status').className = ok ? 'ok' : '';
@@ -1276,7 +1283,7 @@ $('emoji').oninput = () => {
 $('original').onclick = () => setLook('');
 $('photo').onclick = () => { wallpaper = false; choosePhoto(); };
 function choosePhoto() {
-  if (inApp && !/TapaloApp\/([3-9]|\d\d)/.test(navigator.userAgent)) return toast(t("Pour choisir une photo, installe l'appli 1.4, ou fais-le depuis ton navigateur.", 'To pick a photo, install app version 1.4, or do it from your browser.'));
+  if (inApp && !/TapaloApp\/([3-9]|\d\d)/.test(navigator.userAgent)) return toast(t("Pour choisir une photo, installe l'appli 1.5, ou fais-le depuis ton navigateur.", 'To pick a photo, install app version 1.5, or do it from your browser.'));
   $('file').click();
 }
 $('file').onchange = () => { if ($('file').files[0]) (wallpaper ? sendWall : sendPhoto)($('file').files[0]); $('file').value = ''; wallpaper = false; };
@@ -1533,9 +1540,9 @@ async function refresh() {
       }
     } catch (e) {
       wait = 3000;
-      if (e.status === 401) {
+      if (e.status === 401 || refused) {
         setStatus(false, t('Non relié', 'Not connected'));
-        message = t('Scanne le QR code affiché sur ton PC pour relier ce téléphone.', 'Scan the QR code shown on your PC to connect this phone.');
+        message = refused ? t("Ce PC n'accepte que les liaisons chiffrées : utilise l'appli Android, ou le QR code « Partout ».", 'This PC only accepts encrypted connections: use the Android app, or the “Anywhere” QR code.') : t('Scanne le QR code affiché sur ton PC pour relier ce téléphone.', 'Scan the QR code shown on your PC to connect this phone.');
       } else if (!loaded) message = t('Vérifie que le programme est lancé sur ton PC et que ton téléphone est sur le même réseau.',
         'Check that the program is running on your PC and that your phone is on the same network.');
     }
@@ -1583,7 +1590,7 @@ $('live').title = $('live').ariaLabel = t("Voir l'écran du PC et jouer", 'See t
 $('live').onclick = () => {
   if (canStream) location.href = 'tapalo-app://stream?name=' + encodeURIComponent(nowName);
   else if (!inApp) far.open();
-  else toast(t("Cette appli est encore en version 1.0. Dans ton navigateur, touche « Installer 1.4 », puis ouvre Tapalo-1.4.apk.", 'This app is still version 1.0. In your browser, tap “Install 1.4”, then open Tapalo-1.4.apk.'));
+  else toast(t("Cette appli est encore en version 1.0. Dans ton navigateur, touche « Installer 1.5 », puis ouvre Tapalo-1.5.apk.", 'This app is still version 1.0. In your browser, tap “Install 1.5”, then open Tapalo-1.5.apk.'));
 };
 
 // Écran du PC en direct, dans le navigateur (iPhone, iPad). Mêmes commandes que l'appli Android, voir Stream.cs.
@@ -1660,7 +1667,7 @@ const far = (() => {
     hint.textContent = t("Tourne ton téléphone pour voir l'écran en grand.", 'Turn your phone sideways for a bigger picture.');
     try { sound = new AudioContext({ sampleRate: 48000 }); sound.resume(); } catch { sound = null; } // permis car on vient de toucher l'écran
     next = last = 0; viewOnly = false;
-    const mine = ws = new WebSocket(`ws://${location.host}/api/live/30`, ['tapalo', key]);
+    const mine = ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/api/live/30`, ['tapalo', key]);
     mine.binaryType = 'arraybuffer';
     mine.onopen = () => { if (!hear) send(8, 0); beat = setInterval(() => send(7, 0, 0, 0, 0, 0, 0, 0, 0), 1000); };
     mine.onmessage = e => { if (mine !== ws) return; const kind = new Uint8Array(e.data, 0, 1)[0]; if (kind === 1) draw(e.data); else if (kind === 2) play(e.data); else if (kind === 3) viewOnly = !!new Uint8Array(e.data)[9]; };
@@ -1730,27 +1737,27 @@ $('edit').onclick = () => { if (special()) goTo(stops()[0]); editing = !editing;
 $('close').onclick = () => $('picker').close();
 $('search').oninput = renderList;
 // Appli Android : proposée dans le navigateur, inutile une fois dedans.
-const inApp = navigator.userAgent.includes('TapaloApp');
 let later = false;
 try { later = !!localStorage.getItem('later'); } catch {}
-$('app').hidden = inApp || later || !key || !/Android/.test(navigator.userAgent);
-$('app').firstChild.textContent = t('Appli Android', 'Android app');
+$('app').hidden = (inApp && !oldApp) || (later && !refused) || !link || !/Android/.test(navigator.userAgent);
+$('app').firstChild.textContent = oldApp || refused ? t('Avec la 1.5, la liaison est chiffrée', 'Version 1.5 encrypts the connection') : t('Appli Android', 'Android app');
+$('open').hidden = oldApp;
 const iPhone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 if (iPhone && !navigator.standalone && !later && key) { // pas d'appli à installer : la page s'ajoute à l'écran d'accueil
   $('app').hidden = false; $('open').hidden = $('get').hidden = true;
   $('app').firstChild.textContent = t("Pour l'avoir comme une appli : Partager, puis « Sur l'écran d'accueil ».", 'To use it like an app: Share, then “Add to Home Screen”.');
 }
-$('get').textContent = t('Installer 1.4', 'Install 1.4'); // meme numero que dans AndroidManifest.xml
+$('get').textContent = t('Installer 1.5', 'Install 1.5'); // meme numero que dans AndroidManifest.xml
 $('open').textContent = t('Ouvrir', 'Open');
-$('open').href = `tapalo://${location.host}/${key}`;
+$('open').href = `tapalo://${location.host}/${link}`;
 // Contrôler ce téléphone depuis le PC : dans l'appli 1.4 seulement.
 $('mirror').hidden = !inApp;
 $('mirror').ariaLabel = $('mirror').title = t('Contrôler ce téléphone depuis le PC', 'Control this phone from the PC');
 $('mirror').onclick = () => {
   if (!max) return toast(ERRORS.max);
   if (/TapaloApp\/([4-9]|\d\d)/.test(navigator.userAgent)) return void (location.href = 'tapalo-app://phone');
-  toast(t("Il faut l'appli 1.4 : le téléchargement s'ouvre dans ton navigateur.", 'You need app version 1.4: the download opens in your browser.'));
-  setTimeout(() => { location.href = '/Tapalo-1.4.apk'; }, 1200);
+  toast(t("Il faut l'appli 1.5 : le téléchargement s'ouvre dans ton navigateur.", 'You need app version 1.5: the download opens in your browser.'));
+  setTimeout(() => { location.href = '/Tapalo-1.5.apk'; }, 1200);
 };
 $('later').textContent = t('Masquer', 'Hide');
 $('later').onclick = () => { $('app').hidden = true; try { localStorage.setItem('later', 1); } catch {} };
