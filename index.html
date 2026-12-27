@@ -251,6 +251,28 @@ ol svg { display: block; width: 100%; border-radius: 15px; background: var(--des
   #desk .scene > div:first-child { animation: back linear both; animation-timeline: scroll(root); animation-range: 0 90vh; transform-origin: 50% 100%; } @keyframes back { to { transform: scale(.94); } }
   #main { animation: ahead linear both; animation-timeline: scroll(root); animation-range: 0 90vh; } @keyframes ahead { to { translate: 0 -46px; } }
 } }
+/* --- Page resserrée --- */
+section { padding-top: clamp(54px, 6.4vw, 86px); } .small { margin-top: 18px; max-width: 110ch; line-height: 1.5; }
+#live { margin-top: clamp(54px, 6vw, 80px); padding: clamp(48px, 5vw, 68px) 0; } #wide { max-width: 940px; margin-inline: auto; }
+.row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 40px; margin-bottom: 26px; } .row .tabs { margin: 0; }
+.caption { margin-top: 16px; }
+.hold { margin: 14px 0; } .feats article { min-height: 36vh; } .feats::before, .feats::after { top: 9vh; bottom: 9vh; }
+.stage { padding-block: 40px; } .stage .phone { --k: .62; } .picks { margin-top: 22px; }
+ol { margin-top: 26px; } ol li { padding-bottom: 20px; } ol svg { height: 128px; padding: 10px 0; }
+.choose { margin-top: 24px; } #needs { margin-top: 12px; } #needs button { min-height: 44px; } #advice { margin-top: 10px; } .prices { margin-top: 20px; } .price { padding-block: 26px; } .price strong { margin-top: 12px; } .price ul { margin: 16px 0 22px; } .price li { padding-block: 3px; } .price li::before { top: 8px; } .compare { margin-top: 18px; }
+#why th, #why td { padding-block: 12px; }
+@media (min-width: 861px) { #faq .two { grid-template-columns: minmax(0, 1fr); gap: 22px; } #faq .two > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; align-items: start; } #faq details { border-bottom: 0; } }
+summary { padding-block: 15px; } #faq p { font-size: 17px; }
+.send { padding-block: 30px; } footer { margin-top: 60px; padding-block: 24px; }
+@media (max-width: 860px) { .feats article { min-height: 25vh; } .feats::before, .feats::after { top: 4vh; bottom: 4vh; } .hold { margin: 0 -20px; } .hold .phone { --k: .46; } }
+@media (max-width: 640px) {
+  .stage .phone { --k: .56; } .row .tabs { width: 100%; } .stage { padding-block: 28px; gap: 22px; } .picks { gap: 8px; margin-top: 16px; } .picks button { padding: 7px 7px 8px; gap: 5px; font-size: 14px; line-height: 1.25; } .picks i { height: 30px; }
+  .scene .phone { --k: .62; } #steps { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; width: 100%; } #steps button { font-size: 15px; line-height: 1.25; text-align: left; } .text { line-height: 1.5; }
+  ol { gap: 10px; } ol li { display: grid; grid-template-columns: 104px 1fr; column-gap: 14px; align-items: start; padding: 12px; border-radius: 20px; } ol svg { grid-row: span 2; height: 92px; padding: 8px 0; } ol h3 { margin: 2px 0 2px; font-size: 18.5px; } ol p { margin: 0; font-size: 16px; line-height: 1.45; }
+  /* Les trois versions côte à côte, à faire glisser */
+  .prices { display: flex; gap: 12px; margin-inline: -20px; padding: 6px 20px 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; } .price { flex: 0 0 82%; scroll-snap-align: start; }
+  #needs { gap: 8px; } #needs button { font-size: 15px; padding: 0 11px; }
+}
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 </style>
 </head>
@@ -282,10 +304,13 @@ ol svg { display: block; width: 100%; border-radius: 15px; background: var(--des
 </div></section>
 
 <section id="live"><div class="wrap">
+  <div class="row"><div>
   <h2>Ton PC en grand, dans ta main</h2>
   <p class="text dim">Touche l'aperçu de ton écran : il s'ouvre en plein écran, avec le son. Tu choisis comment t'en servir.</p>
+  </div>
   <div class="tabs" role="tablist" aria-label="Façon de s'en servir">
     <button role="tab" data-mode="touch" aria-selected="true">Tactile</button><button role="tab" data-mode="pad" aria-selected="false">Manette</button><button role="tab" data-mode="watch" aria-selected="false">Regarder</button>
+  </div>
   </div>
   <div id="wide"><div id="screen">
     <canvas id="touch" role="img" aria-label="Une galerie de photos du PC, manipulée au doigt : ouvrir, zoomer, déplacer, passer à la suivante"></canvas>
@@ -587,7 +612,7 @@ for (const [id, name, tones] of [['joie', 'Joyeux', '#ff6fae, #ffa24d, #5b46d8']
     now = hit.dataset.show;
     for (const a of all) a.classList.toggle('on', a === hit);
     tellPhone();
-  }, { rootMargin: innerWidth <= 860 ? '-72% 0px -27%' : '-52% 0px -47%' });
+  }, { rootMargin: innerWidth <= 860 ? '-78% 0px -21%' : '-52% 0px -47%' });
   for (const a of all) watch.observe(a);
 }
 
@@ -604,6 +629,7 @@ for (const [id, name, tones] of [['joie', 'Joyeux', '#ff6fae, #ffa24d, #5b46d8']
       const on = [...box.children].filter(x => x.ariaPressed === 'true'), best = on.length ? Math.max(...on.map(x => +x.dataset.level)) : -1;
       cards.forEach((c, i) => { c.classList.toggle('best', i === best); c.classList.toggle('rest', best >= 0 && i !== best); });
       $('advice').textContent = SAID[best] || 'Coche ce dont tu as envie.';
+      if (best >= 0) { const list = cards[0].parentNode; list.scrollTo({ left: cards[best].offsetLeft - list.offsetLeft - 20, behavior: 'smooth' }); } // au téléphone, les cartes glissent
       if (best >= 0) { const a = document.createElement('a'); a.href = '#version' + best; a.textContent = 'Voir le détail'; $('advice').append(' ', a); }
     };
     box.append(b);
